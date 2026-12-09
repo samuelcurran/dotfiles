@@ -1,24 +1,15 @@
-if status is-interactive
-    # Commands to run in interactive sessions can go here
-
-    # local fish configs
-    if test -f $XDG_CONFIG_HOME/fish/local.fish
-        source $XDG_CONFIG_HOME/fish/local.fish
-    end
-
-    # asdf completions
-    if test -f ~/.asdf/asdf.fish
-        source ~/.asdf/asdf.fish
-    end
-
-    alias cat='bat --paging=never' 
-    alias vim=nvim
-    alias ls=lsd
-    alias ll='ls -Ahl'
-
-    set -Ux XDG_CONFIG_HOME ~/.config
-    set -Ux DOT ~/.dotfiles
-    set -Ux EDITOR nvim
-
-    starship init fish | source
+# auto-open tmux
+if status is-interactive; and not set -q TMUX
+    exec tmux new-session -A
 end
+
+# aliases
+alias ls eza
+alias vim nvim
+alias cat bat
+alias ll ls -la
+alias k kubectl
+
+### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
+set --export --prepend PATH "/Users/sam/.rd/bin"
+### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
