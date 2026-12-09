@@ -7,7 +7,7 @@ end
 alias ls eza
 alias vim nvim
 alias cat bat
-alias ll ls -la
+alias ll 'ls -la'
 alias k kubectl
 
 ### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
